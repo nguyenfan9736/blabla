@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập AVCM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* 1. Cài đặt chung và màu nền */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #d8f1ff 0%, #b3e0ff 100%);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 2. Phần Header (Thanh điều hướng trên cùng) */
+        .header {
+            width: 80%;
+            max-width: 1000px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            color: #004d80;
+        }
+        
+        .header h2 { margin: 0; display: flex; align-items: center; gap: 10px; }
+        
+        .header-buttons button {
+            background: white;
+            border: 1px solid #cce6ff;
+            padding: 8px 15px;
+            border-radius: 8px;
+            margin-left: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* 3. Khung chứa nội dung chính (Card trắng) */
+        .main-card {
+            background-color: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 115, 204, 0.1);
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .icon-rocket {
+            font-size: 50px;
+            color: #3399ff;
+            margin-bottom: 10px;
+        }
+
+        .main-card h1 { margin: 10px 0; color: #1a1a1a; }
+        .main-card p { color: #666; margin-bottom: 30px; }
+
+        /* 4. Khung chứa các ô Checkbox */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            text-align: left;
+            background: #f8fbff;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 15px;
+            color: #333;
+        }
+
+        /* Tùy biến ô checkbox màu xanh */
+        .checkbox-container input {
+            accent-color: #3399ff;
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        /* 5. Nút Bắt đầu */
+        .start-btn {
+            background: #3399ff;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .start-btn:hover { background: #287acc; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h2><i class="fa-solid fa-graduation-cap"></i> Ôn Tập AVCM</h2>
+        <div class="header-buttons">
+            <button><i class="fa-solid fa-play"></i> Ôn Tập</button>
+            <button><i class="fa-solid fa-gear"></i> Thiết Lập</button>
+        </div>
+    </div>
+
+    <div class="main-card">
+        <i class="fa-solid fa-rocket icon-rocket"></i>
+        <h1>Bắt Đầu Ôn Tập</h1>
+        <p>Chọn các chủ đề bạn muốn luyện tập:</p>
+
+        <div class="options-grid">
+            <label class="checkbox-container">
+                <input type="checkbox" value="Trắc nghiệm" checked> Trắc nghiệm
+            </label>
+            <label class="checkbox-container">
+                <input type="checkbox" value="Đúng / Sai" checked> Đúng / Sai
+            </label>
+            <label class="checkbox-container">
+                <input type="checkbox" value="Example" checked> Example
+            </label>
+            <label class="checkbox-container">
+                <input type="checkbox" value="Writing" checked> Writing
+            </label>
+            <label class="checkbox-container">
+                <input type="checkbox" value="Translation" checked> Translation
+            </label>
+        </div>
+
+        <button class="start-btn" onclick="startStudy()">
+            <i class="fa-solid fa-play"></i> Bắt Đầu Ngay
+        </button>
+    </div>
+
+    <script>
+        function startStudy() {
+            // Lấy tất cả các checkbox đã được đánh dấu
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+            let selectedTopics = [];
+            
+            checkboxes.forEach((cb) => {
+                selectedTopics.push(cb.value);
+            });
+
+            if(selectedTopics.length === 0) {
+                alert("Vui lòng chọn ít nhất một chủ đề để ôn tập!");
+                return;
+            }
+
+            // Ở đây bạn có thể thêm code để chuyển hướng sang trang làm bài
+            // Ví dụ: window.location.href = "test.html?topics=" + selectedTopics.join(',');
+            alert("Bạn đã chọn các phần: " + selectedTopics.join(", ") + "\nĐang chuyển sang giao diện bài tập...");
+        }
+    </script>
+</body>
+</html>
